@@ -143,24 +143,6 @@ namespace Library.IdentityService.Infrastructure.Adapters
             }
         }
 
-        [HttpPut("{id}")]
-        [Authorize(Roles = "admin")]
-        public async Task<ActionResult<long>> UpdateUser(long id, [FromBody] UserRequest request)
-        {
-            _logger.Info($"UpdateUser called for id={id}");
-            try
-            {
-                var user = UserDTOMapper.ToDomain(request);
-                var updatedId = await _userAppService.UpdateUserAsync(id, user);
-                _logger.Info($"User updated with id={updatedId}");
-                return Ok(updatedId);
-            }
-            catch (Exception ex)
-            {
-                _logger.Error($"Unexpected error while updating user id={id}", ex);
-                return StatusCode(500, "Internal server error");
-            }
-        }
 
         [HttpDelete("{id}")]
         [Authorize(Roles = "admin")]

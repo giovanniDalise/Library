@@ -49,11 +49,6 @@ namespace Library.IdentityService.Core.Application
             return id;
         }
 
-        public async Task<long> UpdateUserAsync(long id, User user)
-        {
-            return await _userDomainService.UpdateUserAsync(id, user);
-        }
-
         public async Task<long> DeleteUserAsync(long id)
         {
             return await _userDomainService.DeleteUserAsync(id);

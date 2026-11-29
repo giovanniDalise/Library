@@ -165,36 +165,6 @@ namespace Library.IdentityService.Infrastructure.Adapters
             }
         }
 
-        public async Task<long> UpdateAsync(long id, User user)
-        {
-            _logger.Debug($"UpdateAsync called for id={id}, email={user.Email}");
-
-            try
-            {
-                using var connection = new MySqlConnection(_connectionString);
-                await connection.OpenAsync();
-                _logger.Debug("Database connection opened for UpdateAsync");
-
-                string query = Rm.GetString("UpdateUserById");
-                using var command = new MySqlCommand(query, connection);
-
-                command.Parameters.AddWithValue("@id", id);
-                command.Parameters.AddWithValue("@name", user.Name);
-                command.Parameters.AddWithValue("@surname", user.Surname);
-                command.Parameters.AddWithValue("@email", user.Email);
-                command.Parameters.AddWithValue("@password", user.Password);
-                command.Parameters.AddWithValue("@role", user.Role);
-
-                var rowsAffected = await command.ExecuteNonQueryAsync();
-                _logger.Info($"UpdateAsync completed for id={id}, rowsAffected={rowsAffected}");
-                return rowsAffected;
-            }
-            catch (Exception ex)
-            {
-                _logger.Error($"Error updating user with id={id}", ex);
-                throw new UserRepositoryADOException($"Error updating user with id {id}: {ex.Message}", ex);
-            }
-        }
         public async Task<bool> UpdateProfileImageAsync(long userId, string key)
         {
             _logger.Debug($"UpdateProfileImageAsync called for id={userId}");

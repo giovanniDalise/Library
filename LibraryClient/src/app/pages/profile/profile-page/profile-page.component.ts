@@ -22,6 +22,7 @@ export class ProfilePageComponent implements OnInit {
 
   private readonly maxPhotoBytes = 2 * 1024 * 1024;
   private readonly allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+  isEditing = false;
 
   constructor(
     private userService: UserService,

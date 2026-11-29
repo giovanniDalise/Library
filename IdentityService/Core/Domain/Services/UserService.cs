@@ -39,10 +39,6 @@ namespace Library.IdentityService.Core.Domain.Services
             user.Password = _passwordHasherPort.Hash(user.Password);
             return await _userRepositoryPort.CreateAsync(user);
         }
-        public async Task<long> UpdateUserAsync(long id, User user)
-        {
-            return await _userRepositoryPort.UpdateAsync(id, user);
-        }
         public async Task<long> DeleteUserAsync(long id)
         {
             return await _userRepositoryPort.DeleteAsync(id);
