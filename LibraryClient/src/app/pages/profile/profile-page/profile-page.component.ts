@@ -5,12 +5,13 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { UserService } from '../../../services/user.service';
 import { UserRoleService } from '../../../services/user-role.service';
 import { User } from '../../../models/user/user';
+import {FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 
 
 @Component({
   selector: 'app-profile-page',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './profile-page.component.html'
 })
 export class ProfilePageComponent implements OnInit {
@@ -24,10 +25,19 @@ export class ProfilePageComponent implements OnInit {
   private readonly allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
   isEditing = false;
 
+  // metodo più veloce per scrivere un formgroup con il FormBuilder senza che vado a creare
+  // new FormGroup({name: new FormCOntrol(""),...})
+  profileForm = this.fb.group({
+    name: [''],
+    surname: [''],
+    phoneNumber: [''],
+  });
+
   constructor(
     private userService: UserService,
     private userRoleService: UserRoleService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private fb: FormBuilder
   ) {}
 
   ngOnInit(): void {
