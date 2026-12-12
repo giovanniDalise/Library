@@ -31,7 +31,55 @@
         </div>
 
         <div *ngIf="isEditing; else readOnly">
-          <!-- qui andrà il form di modifica -->
+
+          <form [formGroup]="profileForm" (ngSubmit)="save()">
+          <!--con il submit al posto di un semplcie button type=buttonn (click) = save
+          posso far partire il save delle modifiche premendo invio e non per forza facendo click sul mouse sul bottone
+          ed è una buona pratica per save, login, register rispetto al click che invece è più adatto per azioni delicate come
+          delete, edit, cancel-->
+
+            <div class="mb-3">
+              <label class="text-light">Name</label>
+              <input type="text" class="form-control" formControlName="name">
+
+              <small class="text-danger" *ngIf="profileForm.controls.name.touched && profileForm.controls.name.invalid">
+                Name is required and must be at most 100 characters.
+              </small>
+            </div>
+
+            <div class="mb-3">
+              <label class="text-light">Surname</label>
+              <input type="text" class="form-control" formControlName="surname">
+
+              <small class="text-danger" *ngIf="profileForm.controls.surname.touched && profileForm.controls.surname.invalid">
+                Surname is required and must be at most 100 characters.
+              </small>
+            </div>
+
+            <div class="mb-3">
+              <label class="text-light">Phone</label>
+              <input type="text" class="form-control" formControlName="phoneNumber">
+
+              <small class="text-danger" *ngIf="profileForm.controls.phoneNumber.touched && profileForm.controls.phoneNumber.invalid">
+                Invalid phone number.
+              </small>
+            </div>
+
+            <div class="d-flex justify-content-center gap-2 mt-4">
+              <button type="submit" class="btn btn-action-outline" [disabled]="isSaving">
+                {{ isSaving ? 'Saving...' : 'Save' }}
+              </button>
+              <!--come vedi ci colleghiamo al submit che sopra richiama il save() del ts e nel bottone se isSaving è true
+              vedremo Saving.. altrimenti il Save per salvare
+              [disabled] serve anche a questa gestione perchè se isSaving è true sia i bottoni di Save che di Cancel 
+              delle modifiche devono essere disabilitati-->
+
+              <button type="button" class="btn btn-action-outline" [disabled]="isSaving" (click)="cancelEdit()">
+                Cancel
+              </button>
+            </div>
+
+          </form>
         </div>
 
         <ng-template #readOnly>
@@ -43,6 +91,11 @@
             <li><strong>Phone:</strong> {{ user.phoneNumber || 'Not set' }}</li>
             <li><strong>Member since:</strong> {{ user.createdAt | date:'longDate' }}</li>
           </ul>
+          <div class="text-center mt-4">
+            <button type="button" class="btn btn-action-outline" (click)="startEdit()">
+              <i class="bi bi-pencil"></i> Edit profile
+            </button>
+            </div>
         </ng-template>
 
       </div>
